@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Sorpresa de Cumpleaños! 🐱</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa: #ff85a2;
+            --celeste: #a2d2ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff0f3;
+            text-align: center;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 1. Animación Inicial de Gato */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cat-gif { width: 80%; max-width: 300px; border-radius: 20px; }
+
+        /* 2. Contenido Principal */
+        #main-content {
+            padding: 40px 20px;
+            display: none; /* Se activa tras la intro */
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .mensaje-cumple {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 3px dashed var(--rosa);
+        }
+
+        /* Botones */
+        .btn-interactivo {
+            background: var(--rosa);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-interactivo:active { transform: scale(0.9); }
+
+        /* Sección de la Pregunta Final */
+        #pregunta-final {
+            display: none;
+            margin-top: 30px;
+            position: relative;
+            height: 200px; /* Espacio para que el botón huya */
+        }
+
+        #btn-no {
+            position: absolute;
+            background: #95a5a6;
+        }
+
+        #respuesta-si {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4edda;
+            border-radius: 15px;
+            animation: bounceIn 0.8s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG90b3Q0NXI1enRlMXBxbDB6c2N2c2llaDBwdGFuZWExZXBsYW5oNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" class="cat-gif">
+        <p>Feliz noche de cumpleaños 🦌</p>
+        <button class="btn-interactivo" onclick="iniciarWeb()">¡ENTRAR!</button>
+    </div>
+
+    <div id="main-content">
+        <div class="mensaje-cumple">
+            <h1>Que viva la cumpleañera 🎂</h1>
+            <p>Ni creer que cumplas 18 años, te conoci de mocosa y ahora ya eres toda una adulta, como se para el tiempo jajsa no mentira. <hr>
+            Pasalo bien este y todos los dias con tus personas queridas, al final lo mas importante no son los momentos sino las personas con las que los compartes, Feliz 18 años, señorita adulta 🤍</p>
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG90b3Q0NXI1enRlMXBxbDB6c2N2c2llaDBwdGFuZWExZXBsYW5oNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" class="cat-gif">
+        </div>
+
+        <button id="btn1" class="btn-interactivo" onclick="siguienteBoton()">Gracias</button>
+        
+        <button id="btn2" class="btn-interactivo" style="display:none;" onclick="mostrarPregunta()">Otra ves gracias</button>
+
+        <div id="pregunta-final">
+            <h3>Confirma esa caminata</h3>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWMzM3QwcWFiZ3BtcHQzZDNlNjBmYXFqcG83MGJkZmVqbDM1ejcwMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wr7oA0rSjnWuiLJOY5/giphy.gif" style="width: 100px;">
+            <button id="btn-si" class="btn-interactivo" onclick="aceptar()">¡SÍ!</button>
+            <button id="btn-no" class="btn-interactivo">NO</button>
+        </div>
+
+        <div id="respuesta-si">
+            <p><strong>Vamonoos</strong> 🤙</p>
+        </div>
+    </div>
+
+    <script>
+        // Función para quitar la intro
+        function iniciarWeb() {
+            document.getElementById('intro-overlay').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }
+
+        // Secuencia de botones
+        function siguienteBoton() {
+            document.getElementById('btn1').style.display = 'none';
+            document.getElementById('btn2').style.display = 'inline-block';
+        }
+
+        function mostrarPregunta() {
+            document.getElementById('btn2').style.display = 'none';
+            document.getElementById('pregunta-final').style.display = 'block';
+        }
+
+        function aceptar() {
+            document.getElementById('respuesta-si').style.display = 'block';
+            document.getElementById('btn-no').style.display = 'none';
+        }
+
+        // LÓGICA DEL BOTÓN QUE ESCAPA (Optimizado para móvil)
+        const btnNo = document.getElementById('btn-no');
+
+        const moverBoton = () => {
+            // Calcula posiciones aleatorias dentro del ancho de la pantalla
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20);
+            const y = Math.random() * (150); // Se mueve en un rango vertical de 150px
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        };
+
+        // En móviles, el evento es 'touchstart' o 'click'
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que el click ocurra
+            moverBoton();
+        });
+
+        btnNo.addEventListener('mouseover', moverBoton); // Para pruebas en PC
+    </script>
+</body>
+</html>
